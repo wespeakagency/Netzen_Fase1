@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WeSpeak x Netzen | Roadmap Fase 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --black:#050505;
+      --offblack:#0a0a0a;
+      --ink:#101214;
+      --white:#ffffff;
+      --soft:#f6f3ec;
+      --paper:#efe7d8;
+      --line:rgba(255,255,255,.15);
+      --line-dark:rgba(5,5,5,.14);
+      --muted:rgba(255,255,255,.68);
+      --muted-dark:#6b665f;
+      --cyan:#10d8f5;
+      --blue:#2367ff;
+      --red:#ff3048;
+      --yellow:#ffe071;
+      --gold:#c6954b;
+      --green:#6cbf9a;
+      --radius:8px;
+      --shadow:0 30px 90px rgba(0,0,0,.38);
+      --soft-shadow:0 18px 44px rgba(0,0,0,.16);
+      --max:1240px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--black);
+      color:var(--white);
+      font-family:'Montserrat',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      opacity:.08;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.55) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 80% 60%, rgba(16,216,245,.45) 0 1px, transparent 1.5px);
+      background-size:34px 34px,46px 46px;
+      mix-blend-mode:screen;
+    }
+    body:after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+      opacity:.22;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.72) 45%,transparent 100%);
+    }
+
+    a{color:inherit}
+    p,h1,h2,h3{margin:0;letter-spacing:0}
+    .progress{
+      position:fixed;
+      top:0;
+      left:0;
+      height:4px;
+      width:0;
+      z-index:200;
+      background:linear-gradient(90deg,var(--cyan),var(--blue),var(--red),var(--yellow));
+      box-shadow:0 0 24px rgba(16,216,245,.45);
+    }
+
+    .topbar{
+      position:fixed;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:120;
+      width:min(calc(100% - 28px),1180px);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      padding:10px 14px 10px 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.38);
+      -webkit-backdrop-filter:blur(22px);
+      backdrop-filter:blur(22px);
+      border-radius:999px;
+      box-shadow:0 18px 50px rgba(0,0,0,.28);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+    .wespeak{
+      display:block;
+      width:104px;
+      height:28px;
+      background:url("https://raw.githubusercontent.com/ryandoelsol/wespeak/Pagina-web/logowespeak.png") left center / contain no-repeat;
+      text-indent:-999px;
+      overflow:hidden;
+      white-space:nowrap;
+    }
+    .brand-line{
+      width:1px;
+      height:24px;
+      background:rgba(255,255,255,.22);
+    }
+    .doc-name{
+      font-size:.72rem;
+      font-weight:900;
+      line-height:1;
+      color:rgba(255,255,255,.64);
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+    .nav{
+      display:flex;
+      gap:4px;
+      overflow:auto;
+      scrollbar-width:none;
+      border:1px solid rgba(255,255,255,.06);
+      background:rgba(0,0,0,.20);
+      border-radius:999px;
+      padding:4px;
+    }
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{
+      display:inline-flex;
+      align-items:center;
+      text-decoration:none;
+      font-size:.7rem;
+      font-weight:900;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.68);
+      padding:9px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+      transition:background .2s ease,color .2s ease,transform .2s ease;
+    }
+    .nav a:hover,.nav a.active{
+      color:var(--ink);
+      background:var(--white);
+      transform:translateY(-1px);
+      box-shadow:0 0 22px rgba(255,255,255,.20);
+    }
+
+    .section{
+      min-height:100svh;
+      position:relative;
+      z-index:2;
+      display:flex;
+      align-items:center;
+      padding:116px clamp(20px,5vw,76px) 96px;
+      border-bottom:1px solid var(--line);
+      overflow:hidden;
+      scroll-margin-top:92px;
+    }
+    .section.light{
+      background:var(--soft);
+      color:var(--ink);
+      border-bottom-color:var(--line-dark);
+    }
+    .section.paper{
+      background:var(--paper);
+      color:var(--ink);
+      border-bottom-color:var(--line-dark);
+    }
+    .section.blueprint{
+      background:
+        radial-gradient(circle at 12% 18%, rgba(16,216,245,.22), transparent 34%),
+        radial-gradient(circle at 85% 24%, rgba(255,48,72,.14), transparent 28%),
+        linear-gradient(180deg,#060606 0%,#101318 100%);
+    }
+    .inner{
+      width:min(var(--max),100%);
+      margin:0 auto;
+      position:relative;
+      z-index:3;
+    }
+
+    .hero{
+      align-items:center;
+      padding-top:132px;
+      padding-bottom:72px;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(35,103,255,.24), transparent 30%),
+        radial-gradient(circle at 88% 62%, rgba(255,48,72,.18), transparent 32%),
+        linear-gradient(90deg,#050505 0%,#060606 55%,#111 100%);
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.78) 48%,rgba(5,5,5,.52) 100%),
+        radial-gradient(circle at 72% 50%,rgba(16,216,245,.18),transparent 32%);
+      z-index:0;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);
+      gap:clamp(30px,5vw,70px);
+      align-items:center;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:var(--cyan);
+      font-size:.72rem;
+      font-weight:900;
+      text-transform:uppercase;
+      margin-bottom:20px;
+    }
+    .kicker:before{
+      content:"";
+      width:34px;
+      height:2px;
+      background:currentColor;
+    }
+    .light .kicker,.paper .kicker{color:var(--blue)}
+    h1{
+      max-width:1120px;
+      font-size:6.25rem;
+      line-height:.9;
+      font-weight:900;
+      letter-spacing:0;
+      text-shadow:0 0 18px rgba(255,255,255,.18);
+    }
+    h2{
+      max-width:1040px;
+      font-size:5.4rem;
+      line-height:.88;
+      font-weight:900;
+      letter-spacing:0;
+    }
+    h3{
+      font-size:1.55rem;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:0;
+    }
+    .lead{
+      margin-top:24px;
+      max-width:920px;
+      color:var(--muted);
+      font-size:1.22rem;
+      line-height:1.48;
+      font-weight:600;
+    }
+    .light .lead,.paper .lead{color:var(--muted-dark)}
+    .accent{color:var(--cyan)}
+    .red{color:var(--red)}
+    .blue{color:var(--blue)}
+    .yellow{color:var(--yellow)}
+    .stroke{
+      -webkit-text-stroke:1px rgba(255,255,255,.26);
+      color:transparent;
+    }
+    .light .stroke,.paper .stroke{-webkit-text-stroke:1px rgba(5,5,5,.22)}
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:30px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      padding:10px 13px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.08);
+      border-radius:999px;
+      color:#fff;
+      font-size:.75rem;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .chip:before{
+      content:"";
+      width:7px;
+      height:7px;
+      border-radius:999px;
+      background:var(--cyan);
+      box-shadow:0 0 16px rgba(16,216,245,.9);
+    }
+    .light .chip,.paper .chip{
+      border-color:rgba(5,5,5,.12);
+      background:rgba(255,255,255,.62);
+      color:var(--ink);
+    }
+
+    .hero-board{
+      position:relative;
+      min-height:560px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),
+        rgba(255,255,255,.04);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      padding:28px;
+      border-radius:20px;
+    }
+    .hero-board:before{
+      content:"FASE 1 / DIAGNOSTICO";
+      position:absolute;
+      top:20px;
+      right:24px;
+      color:rgba(255,255,255,.12);
+      font-size:.72rem;
+      font-weight:900;
+      letter-spacing:.16em;
+    }
+    .phase-ring{
+      position:absolute;
+      width:350px;
+      aspect-ratio:1;
+      border-radius:50%;
+      right:-96px;
+      bottom:-78px;
+      background:conic-gradient(var(--cyan) 0 24%, var(--blue) 24% 48%, var(--red) 48% 72%, var(--yellow) 72% 100%);
+      box-shadow:0 34px 70px rgba(0,0,0,.34);
+    }
+    .phase-ring:after{
+      content:"";
+      position:absolute;
+      inset:44px;
+      border-radius:50%;
+      background:#101214;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .sticky{
+      position:absolute;
+      width:190px;
+      min-height:124px;
+      padding:14px;
+      background:var(--yellow);
+      color:#17140c;
+      box-shadow:0 22px 45px rgba(0,0,0,.28);
+      transform:rotate(var(--rot,-2deg));
+      border-radius:2px;
+    }
+    .sticky strong{
+      display:block;
+      font-size:.88rem;
+      font-weight:900;
+      letter-spacing:0;
+      margin-bottom:10px;
+    }
+    .sticky span{
+      display:block;
+      font-size:.68rem;
+      line-height:1.28;
+      font-weight:750;
+      margin-top:5px;
+    }
+    .sticky small{
+      position:absolute;
+      right:12px;
+      bottom:10px;
+      color:var(--red);
+      font-weight:900;
+      font-size:.7rem;
+      transform:rotate(-5deg);
+    }
+    .sticky.one{top:66px;left:34px;--rot:-2deg}
+    .sticky.two{top:154px;right:54px;--rot:2deg;background:#fff;color:var(--ink)}
+    .sticky.three{top:304px;left:82px;--rot:1.4deg;background:var(--cyan)}
+    .sticky.four{bottom:38px;right:118px;--rot:-1.5deg;background:var(--red);color:#fff}
+    .arrow-svg{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+    }
+    .arrow-svg path{
+      fill:none;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      stroke-width:9;
+      filter:drop-shadow(0 8px 14px rgba(0,0,0,.24));
+    }
+    .arrow-red{stroke:var(--red)}
+    .arrow-blue{stroke:var(--blue)}
+
+    .stat-strip{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:12px;
+      margin-top:36px;
+    }
+    .stat{
+      min-height:118px;
+      padding:22px 24px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.07);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:var(--soft-shadow);
+      border-radius:999px;
+    }
+    .light .stat,.paper .stat{
+      border-color:rgba(5,5,5,.12);
+      background:rgba(255,255,255,.58);
+    }
+    .stat b{
+      font-size:2.3rem;
+      line-height:.9;
+      letter-spacing:0;
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .stat span{
+      color:var(--muted);
+      font-size:.66rem;
+      line-height:1.35;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .light .stat span,.paper .stat span{color:var(--muted-dark)}
+
+    .split{
+      display:grid;
+      grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+      gap:clamp(28px,5vw,62px);
+      align-items:center;
+    }
+    .split.flip{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+    .card{
+      position:relative;
+      padding:24px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.07);
+      box-shadow:var(--soft-shadow);
+      overflow:hidden;
+      border-radius:var(--radius);
+    }
+    .light .card,.paper .card{
+      border-color:rgba(5,5,5,.12);
+      background:rgba(255,255,255,.68);
+    }
+    .card:before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      height:4px;
+      background:linear-gradient(90deg,var(--cyan),var(--blue),var(--red));
+      opacity:.9;
+    }
+    .card h3{margin-bottom:12px}
+    .card p,.card li{
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.55;
+      font-weight:600;
+    }
+    .light .card p,.light .card li,.paper .card p,.paper .card li{color:var(--muted-dark)}
+    .card ul{
+      list-style:none;
+      margin:16px 0 0;
+      padding:0;
+      display:grid;
+      gap:8px;
+    }
+    .card li{
+      position:relative;
+      padding-left:18px;
+    }
+    .card li:before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:.62em;
+      width:7px;
+      height:7px;
+      border-radius:99px;
+      background:var(--cyan);
+    }
+
+    .deliverables{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:14px;
+      margin-top:34px;
+    }
+    .deliverable{
+      min-height:250px;
+      padding:24px;
+      background:#fff;
+      color:var(--ink);
+      border:1px solid rgba(5,5,5,.12);
+      box-shadow:0 12px 30px rgba(0,0,0,.08);
+      position:relative;
+      overflow:hidden;
+      border-radius:var(--radius);
+    }
+    .deliverable:before{
+      content:attr(data-num);
+      display:block;
+      color:rgba(5,5,5,.12);
+      font-size:3.4rem;
+      line-height:.8;
+      font-weight:900;
+      letter-spacing:0;
+      margin-bottom:26px;
+    }
+    .deliverable h3{
+      font-size:1.18rem;
+      margin-bottom:12px;
+    }
+    .deliverable p{
+      color:var(--muted-dark);
+      line-height:1.5;
+      font-weight:650;
+      font-size:.9rem;
+    }
+    .deliverable:nth-child(1){border-top:6px solid var(--cyan)}
+    .deliverable:nth-child(2){border-top:6px solid var(--blue)}
+    .deliverable:nth-child(3){border-top:6px solid var(--red)}
+    .deliverable:nth-child(4){border-top:6px solid var(--yellow)}
+
+    .week-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+      margin-top:34px;
+    }
+    .day{
+      min-height:310px;
+      padding:20px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.065);
+      border-radius:var(--radius);
+      position:relative;
+    }
+    .day b{
+      display:block;
+      font-size:.76rem;
+      color:var(--cyan);
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+    .day h3{
+      font-size:1.28rem;
+      margin-bottom:16px;
+    }
+    .day ul{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:grid;
+      gap:10px;
+    }
+    .day li{
+      color:var(--muted);
+      font-size:.86rem;
+      line-height:1.42;
+      font-weight:700;
+      padding-left:16px;
+      position:relative;
+    }
+    .day li:before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:.52em;
+      width:6px;
+      height:6px;
+      background:var(--red);
+      border-radius:50%;
+    }
+
+    .meeting-list{
+      display:grid;
+      gap:12px;
+      margin-top:34px;
+    }
+    .meeting{
+      display:grid;
+      grid-template-columns:110px minmax(220px,.8fr) minmax(0,1.15fr) minmax(220px,.8fr);
+      gap:16px;
+      align-items:stretch;
+      padding:16px;
+      background:#fff;
+      border:1px solid rgba(5,5,5,.12);
+      box-shadow:0 12px 26px rgba(0,0,0,.08);
+      color:var(--ink);
+      border-radius:var(--radius);
+    }
+    .meeting-code{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:92px;
+      background:var(--ink);
+      color:#fff;
+      font-size:2.2rem;
+      font-weight:900;
+      letter-spacing:0;
+      border-radius:var(--radius);
+    }
+    .meeting h3{
+      font-size:1.12rem;
+      margin-bottom:8px;
+    }
+    .meeting p,.meeting li{
+      color:var(--muted-dark);
+      font-size:.86rem;
+      line-height:1.48;
+      font-weight:650;
+    }
+    .meeting ul{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:grid;
+      gap:5px;
+    }
+    .meeting li{
+      position:relative;
+      padding-left:15px;
+    }
+    .meeting li:before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:.58em;
+      width:6px;
+      height:6px;
+      border-radius:99px;
+      background:var(--cyan);
+    }
+    .meeting-meta{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      justify-content:center;
+    }
+    .pill{
+      display:inline-flex;
+      width:max-content;
+      max-width:100%;
+      padding:8px 10px;
+      border:1px solid rgba(5,5,5,.12);
+      background:#f7f4ee;
+      color:var(--ink);
+      font-size:.68rem;
+      font-weight:900;
+      text-transform:uppercase;
+      border-radius:999px;
+    }
+
+    .output-board{
+      margin-top:34px;
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+    }
+    .output{
+      padding:26px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.065);
+      min-height:250px;
+      position:relative;
+      overflow:hidden;
+      border-radius:var(--radius);
+    }
+    .output b{
+      display:block;
+      color:var(--cyan);
+      font-size:.8rem;
+      text-transform:uppercase;
+      margin-bottom:16px;
+    }
+    .output h3{margin-bottom:14px}
+    .output p{
+      color:var(--muted);
+      line-height:1.55;
+      font-weight:600;
+      font-size:.94rem;
+    }
+    .output:after{
+      content:"";
+      position:absolute;
+      right:-34px;
+      bottom:-34px;
+      width:114px;
+      height:114px;
+      border-radius:999px;
+      border:18px solid rgba(16,216,245,.12);
+    }
+
+    .quote{
+      margin-top:34px;
+      padding:26px;
+      border-left:5px solid var(--cyan);
+      background:rgba(255,255,255,.07);
+      color:#fff;
+      font-size:1.18rem;
+      line-height:1.48;
+      font-weight:800;
+      border-radius:0 var(--radius) var(--radius) 0;
+    }
+    .light .quote,.paper .quote{
+      background:#fff;
+      color:var(--ink);
+      border-left-color:var(--blue);
+      box-shadow:0 12px 30px rgba(0,0,0,.08);
+    }
+    .footnote{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:.78rem;
+      line-height:1.5;
+      font-weight:600;
+    }
+    .light .footnote,.paper .footnote{color:var(--muted-dark)}
+
+    @media (max-width:1120px){
+      .hero-grid,.split,.split.flip{grid-template-columns:1fr}
+      .hero-board{min-height:540px}
+      h1{font-size:5.1rem}
+      h2{font-size:4.35rem}
+      .stat b{font-size:2rem}
+      .deliverables,.week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .meeting{grid-template-columns:86px minmax(0,1fr)}
+      .meeting-meta{grid-column:2}
+      .output-board{grid-template-columns:1fr}
+      .nav{display:none}
+    }
+    @media (max-width:720px){
+      .section{padding:104px 18px 72px;align-items:flex-start}
+      .hero{align-items:flex-start}
+      .topbar{top:10px;width:calc(100% - 20px)}
+      .doc-name,.brand-line{display:none}
+      h1{font-size:3.05rem;line-height:.95}
+      h2{font-size:2.65rem;line-height:.94}
+      h3{font-size:1.28rem}
+      .lead{font-size:1.02rem}
+      .chip{font-size:.68rem}
+      .stat b{font-size:1.8rem}
+      .quote{font-size:1.02rem}
+      .cards,.stat-strip,.deliverables,.week-grid,.meeting,.output-board{grid-template-columns:1fr}
+      .meeting-meta{grid-column:auto}
+      .meeting-code{min-height:74px}
+      .hero-board{min-height:700px;padding:18px}
+      .phase-ring{width:292px;right:-104px;bottom:-84px}
+      .sticky{width:170px;min-height:126px}
+      .sticky.one{top:60px;left:18px}
+      .sticky.two{top:186px;right:18px}
+      .sticky.three{top:340px;left:24px}
+      .sticky.four{bottom:42px;right:24px}
+    }
+    @media (max-width:500px){
+      .hero .inner,
+      .hero-grid > div:first-child{
+        width:100%;
+        max-width:354px;
+        margin-left:0;
+        margin-right:auto;
+      }
+      .chips{max-width:354px}
+      .chip{
+        max-width:100%;
+        white-space:normal;
+        line-height:1.15;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="wespeak">wespeak</div>
+      <div class="brand-line"></div>
+      <div class="doc-name">Netzen / Fase 1</div>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#entregables">Entregables</a>
+      <a href="#semana">2 semanas</a>
+      <a href="#juntas">Juntas</a>
+      <a href="#salida">Salida</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section hero" id="inicio">
+      <div class="inner hero-grid">
+        <div>
+          <div class="kicker">WeSpeak x Netzen</div>
+          <h1>Fase 1:<br><span class="accent">diagnostico</span><br>y estrategia.</h1>
+          <p class="lead">La primera fase busca entender el negocio completo de Netzen antes de proponer estructura digital, mensajes, prioridades comerciales y roadmap de implementacion.</p>
+          <div class="chips">
+            <span class="chip">Fase 1 de 2 semanas</span>
+            <span class="chip">Juntas de max. 1 hora</span>
+            <span class="chip">Netzen propone horarios</span>
+            <span class="chip">Discovery operativo</span>
+          </div>
+          <div class="stat-strip">
+            <div class="stat"><b>9</b><span>Juntas sugeridas para cubrir el negocio completo</span></div>
+            <div class="stat"><b>4</b><span>Entregables de estrategia de fase 1</span></div>
+            <div class="stat"><b>2</b><span>Semanas de entrevistas, analisis y validacion</span></div>
+          </div>
+        </div>
+
+        <div class="hero-board" aria-label="Mapa visual de la fase 1">
+          <svg class="arrow-svg" viewBox="0 0 620 560" aria-hidden="true">
+            <path class="arrow-blue" d="M170 150 C260 68, 374 90, 454 158" />
+            <path class="arrow-red" d="M446 220 C352 288, 250 284, 160 356" />
+            <path class="arrow-blue" d="M205 408 C316 466, 384 446, 492 384" />
+          </svg>
+          <div class="phase-ring"></div>
+          <article class="sticky one">
+            <strong>Diagnostico</strong>
+            <span>Servicios, productos, estructura, clientes, numeros y stack.</span>
+            <small>01</small>
+          </article>
+          <article class="sticky two">
+            <strong>Estrategia base</strong>
+            <span>Lectura comun del negocio y decisiones necesarias.</span>
+            <small>02</small>
+          </article>
+          <article class="sticky three">
+            <strong>Estructura digital</strong>
+            <span>Arquitectura propuesta para vender, operar y medir.</span>
+            <small>03</small>
+          </article>
+          <article class="sticky four">
+            <strong>Roadmap</strong>
+            <span>Prioridades de implementacion por etapas.</span>
+            <small>04</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="entregables">
+      <div class="inner">
+        <div class="kicker">Resultado esperado</div>
+        <h2>Lo que entregamos al cerrar la fase 1.</h2>
+        <p class="lead">Las dos semanas de entrevistas, analisis y validacion alimentan cuatro entregables concretos. El objetivo no es solo documentar: es dejar una base estrategica para tomar decisiones y construir lo digital con menos friccion.</p>
+
+        <div class="deliverables">
+          <article class="deliverable" data-num="01">
+            <h3>Documento de estrategia base</h3>
+            <p>Sintesis del negocio, posicionamiento inicial, prioridades, tensiones y decisiones estrategicas recomendadas.</p>
+          </article>
+          <article class="deliverable" data-num="02">
+            <h3>Hallazgos clave</h3>
+            <p>Patrones detectados en oferta, operacion, cliente ideal, necesidad comercial, costos y oportunidades de mejora.</p>
+          </article>
+          <article class="deliverable" data-num="03">
+            <h3>Propuesta de estructura digital</h3>
+            <p>Arquitectura sugerida de servicios, herramientas, activos, canales, automatizaciones, medicion y flujo de datos.</p>
+          </article>
+          <article class="deliverable" data-num="04">
+            <h3>Roadmap de implementacion</h3>
+            <p>Secuencia accionable de siguientes pasos: que se implementa primero, que depende de que y que se deja para fases posteriores.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blueprint" id="semana">
+      <div class="inner">
+        <div class="kicker">Discovery en 2 semanas</div>
+        <h2>Dos semanas para diagnosticar el negocio completo y aterrizar la estrategia.</h2>
+        <p class="lead">La fase 1 se plantea para dos semanas: del 18 al 22 de mayo y del 25 al 29 de mayo de 2026. Netzen nos propone los horarios disponibles para cada bloque; todas las juntas duran maximo 60 minutos y se acomodan segun agenda y participantes clave.</p>
+
+        <div class="week-grid">
+          <article class="day">
+            <b>Semana 1</b>
+            <h3>Entrevistas base</h3>
+            <ul>
+              <li>Kickoff ejecutivo.</li>
+              <li>Catalogo completo de servicios, productos, lineas y modelos.</li>
+              <li>Definicion de que es y que no es cada oferta.</li>
+            </ul>
+          </article>
+          <article class="day">
+            <b>Semana 1</b>
+            <h3>Oferta y experiencia</h3>
+            <ul>
+              <li>Recorrido del cliente por servicio o producto.</li>
+              <li>Flujos, responsables, tiempos y puntos de friccion.</li>
+              <li>Clientes historicos ideales y no ideales.</li>
+            </ul>
+          </article>
+          <article class="day">
+            <b>Semana 2</b>
+            <h3>Operacion y numeros</h3>
+            <ul>
+              <li>Organigrama, roles y responsabilidades.</li>
+              <li>Esquema de costos, recursos y rentabilidad.</li>
+              <li>Necesidad comercial, metas y maquina de ventas.</li>
+            </ul>
+          </article>
+          <article class="day">
+            <b>Semana 2</b>
+            <h3>Arquitectura y validacion</h3>
+            <ul>
+              <li>Herramientas, servidores, sistemas internos y externos.</li>
+              <li>Validacion de huecos de informacion.</li>
+              <li>Priorizacion inicial para construir entregables.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="quote">Solicitud para Netzen: proponernos horarios para los bloques de entrevista durante las semanas del 18 al 22 y del 25 al 29 de mayo de 2026, indicando quienes deben participar en cada junta.</div>
+      </div>
+    </section>
+
+    <section class="section paper" id="juntas">
+      <div class="inner">
+        <div class="kicker">Clusters de juntas</div>
+        <h2>9 conversaciones para que el diagnostico salga completo.</h2>
+        <p class="lead">Todas las sesiones son de maximo una hora. Si alguna area requiere mas profundidad, se documenta como follow-up dentro de la segunda semana, para que la fase cierre con informacion validada y accionable.</p>
+
+        <div class="meeting-list">
+          <article class="meeting">
+            <div class="meeting-code">01</div>
+            <div>
+              <h3>Kickoff ejecutivo y vision del negocio</h3>
+              <p>Alinear objetivos, contexto, expectativas, riesgos y definicion de exito de la fase 1.</p>
+            </div>
+            <ul>
+              <li>Que problema busca resolver esta fase.</li>
+              <li>Que decisiones se necesitan tomar despues del diagnostico.</li>
+              <li>Que informacion ya existe y donde vive.</li>
+            </ul>
+            <div class="meeting-meta">
+              <span class="pill">60 min</span>
+              <span class="pill">Direccion / socios</span>
+              <span class="pill">Alta prioridad</span>
+            </div>
+          </article>
+
+          <article class="meeting">
+            <div class="meeting-code">02</div>
+            <div>
+              <h3>Mapa completo de oferta</h3>
+              <p>Identificar todos los servicios, productos, lineas y modelos de negocio activos o posibles.</p>
+            </div>
+            <ul>
+              <li>Nombre y definicion de cada oferta.</li>
+              <li>Que incluye, que no incluye y limites de alcance.</li>
+              <li>Variantes, paquetes, entregables y casos de uso.</li>
+            </ul>
+            <div class="meeting-meta">
+              <span class="pill">60 min</span>
+              <span class="pill">Comercial + operacion</span>
+              <span class="pill">Oferta</span>
+            </div>
+          </article>
+
+          <article class="meeting">
+            <div class="meeting-code">03</div>
+            <div>
+              <h3>Profundizacion por servicios y productos</h3>
+              <p>Bajar cada linea a una descripcion operable para que no queden zonas grises.</p>
+            </div>
+            <ul>
+              <li>Promesa especifica por servicio o producto.</li>
+              <li>Condiciones para venderlo bien.</li>
+              <li>Casos donde no conviene ofrecerlo.</li>
+            </ul>
+            <div class="meeting-meta">
+              <span class="pill">60 min</span>
+              <span class="pill">Responsables de cada linea</span>
+              <span class="pill">Alcances</span>
+            </div>
+          </article>
+
+          <article class="meeting">
+            <div class="meeting-code">04</div>
+            <div>
+              <h3>Flujo del cliente por oferta</h3>
+              <p>Mapear el recorrido desde primer contacto hasta entrega, soporte, renovacion o cierre.</p>
+            </div>
+            <ul>
+              <li>Entradas, aprobaciones, tiempos y responsables.</li>
+              <li>Puntos de friccion del cliente.</li>
+              <li>Momentos de medicion, handoffs y seguimiento.</li>
+            </ul>
+            <div class="meeting-meta">
+              <span class="pill">60 min</span>
+              <span class="pill">Operacion + servicio</span>
+              <span class="pill">Customer journey</span>
+            </div>
+          </article>
+
+          <article class="meeting">
+            <div class="meeting-code">05</div>
+            <div>
+              <h3>Costos, pricing y rentabilidad</h3>
+              <p>Entender el esquema de costos por cada servicio o producto y como impacta el margen.</p>
+            </div>
+            <ul>
+              <li>Costos fijos, variables, licencias, equipo y terceros.</li>
+              <li>Precio actual, precio ideal y margen esperado.</li>
+              <li>Capacidad operativa y cuellos de botella economicos.</li>
+            </ul>
+            <div class="meeting-meta">
+              <span class="pill">60 min</span>
+              <span class="pill">Finanzas + direccion</span>
+              <span class="pill">Unit economics</span>
+            </div>
+          </article>
+
+          <article class="meeting">
+            <div class="meeting-code">06</div>
+            <div>
+              <h3>Organigrama, roles y toma de decisiones</h3>
+              <p>Conocer la estructura general de la empresa y el rol independiente de cada persona.</p>
+            </div>
+            <ul>
+              <li>Responsabilidades reales vs. responsabilidades formales.</li>
+              <li>Procesos de autorizacion y decision.</li>
+              <li>Dependencias entre areas, personas y proveedores.</li>
+            </ul>
+            <div class="meeting-meta">
+              <span class="pill">60 min</span>
+              <span class="pill">Direccion + lideres</span>
+              <span class="pill">Gobierno operativo</span>
+            </div>
+          </article>
+
+          <article class="meeting">
+            <div class="meeting-code">07</div>
+            <div>
+              <h3>Clientes ideales historicos e ICP</h3>
+              <p>Identificar patrones de los mejores clientes pasados y construir el perfil de cliente ideal.</p>
+            </div>
+            <ul>
+              <li>Clientes ideales, por que fueron ideales y que se vendio.</li>
+              <li>Clientes dificiles o no ideales y causas.</li>
+              <li>Senales de fit, urgencia, presupuesto y decision.</li>
+            </ul>
+            <div class="meeting-meta">
+              <span class="pill">60 min</span>
+              <span class="pill">Ventas + direccion</span>
+              <span class="pill">ICP</span>
+            </div>
+          </article>
+
+          <article class="meeting">
+            <div class="meeting-code">08</div>
+            <div>
+              <h3>Necesidad comercial y maquina de ventas</h3>
+              <p>Entender cuanto necesita vender Netzen para estabilizar la operacion y crecer con control.</p>
+            </div>
+            <ul>
+              <li>Meta mensual minima, sana e ideal.</li>
+              <li>Ticket promedio, recurrencia, pipeline y ciclo de venta.</li>
+              <li>Conversiones necesarias para sostener la maquina.</li>
+            </ul>
+            <div class="meeting-meta">
+              <span class="pill">60 min</span>
+              <span class="pill">Comercial + finanzas</span>
+              <span class="pill">Numeros de venta</span>
+            </div>
+          </article>
+
+          <article class="meeting">
+            <div class="meeting-code">09</div>
+            <div>
+              <h3>Arquitectura digital, servicios y herramientas</h3>
+              <p>Conocer que usan, como lo usan y por que lo usan: desarrollos internos, servidores y plataformas externas.</p>
+            </div>
+            <ul>
+              <li>Stack actual, integraciones, automatizaciones y accesos.</li>
+              <li>Herramientas comerciales, operativas, financieras y tecnicas.</li>
+              <li>Dolores de arquitectura, riesgos y oportunidades.</li>
+            </ul>
+            <div class="meeting-meta">
+              <span class="pill">60 min</span>
+              <span class="pill">Tech + operacion</span>
+              <span class="pill">Stack digital</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light">
+      <div class="inner split">
+        <div>
+          <div class="kicker">Preparacion previa</div>
+          <h2>Informacion que conviene tener lista antes de las juntas.</h2>
+          <p class="lead">No todo tiene que estar perfecto. Pero mientras mas insumos lleguen antes de las entrevistas, mas precisos salen los hallazgos y el roadmap.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Oferta</h3>
+            <ul>
+              <li>Lista de servicios, productos, paquetes y lineas de negocio.</li>
+              <li>Presentaciones comerciales o propuestas actuales.</li>
+              <li>Ejemplos de entregables o proyectos pasados.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Operacion</h3>
+            <ul>
+              <li>Organigrama, roles, proveedores y responsabilidades.</li>
+              <li>Procesos actuales, incluso si viven solo en la practica.</li>
+              <li>Herramientas que usa cada area.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Numeros</h3>
+            <ul>
+              <li>Costos por servicio, gastos fijos y variables.</li>
+              <li>Precios, margenes estimados y tickets promedio.</li>
+              <li>Metas comerciales y punto de equilibrio.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Clientes</h3>
+            <ul>
+              <li>Clientes historicos ideales y no ideales.</li>
+              <li>Razones de exito, friccion o perdida.</li>
+              <li>Casos donde Netzen genero mas valor.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blueprint" id="salida">
+      <div class="inner">
+        <div class="kicker">Despues de las entrevistas</div>
+        <h2>Convertimos el levantamiento en estrategia accionable.</h2>
+        <p class="lead">Con las juntas completadas, WeSpeak procesa los hallazgos, detecta huecos, ordena prioridades y prepara el documento de fase 1 para alinear direccion, venta, operacion y arquitectura digital.</p>
+
+        <div class="output-board">
+          <article class="output">
+            <b>Paso 1</b>
+            <h3>Sintesis y hallazgos</h3>
+            <p>Ordenamos la informacion levantada, detectamos contradicciones, oportunidades y decisiones pendientes.</p>
+          </article>
+          <article class="output">
+            <b>Paso 2</b>
+            <h3>Estructura propuesta</h3>
+            <p>Traducimos oferta, cliente, venta y operacion a una arquitectura digital clara para implementar.</p>
+          </article>
+          <article class="output">
+            <b>Paso 3</b>
+            <h3>Roadmap de implementacion</h3>
+            <p>Priorizamos los movimientos por impacto, dependencia y esfuerzo para que la fase siguiente tenga direccion.</p>
+          </article>
+        </div>
+
+        <div class="quote">La meta de esta fase es salir con claridad: que vende Netzen, a quien le conviene venderle, como se entrega, cuanto necesita vender, que estructura digital lo sostiene y por donde se empieza.</div>
+        <p class="footnote">Documento preparado por WeSpeak para coordinar entrevistas de diagnostico con Netzen durante las semanas del 18 al 22 y del 25 al 29 de mayo de 2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const progress = document.getElementById('progress');
+    const nav = document.getElementById('nav');
+    const links = [...nav.querySelectorAll('a')];
+    const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+
+    function updateProgress(){
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (scrollTop / max) * 100 : 0;
+      progress.style.width = `${pct}%`;
+
+      let active = sections[0]?.id;
+      for (const section of sections){
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 140) active = section.id;
+      }
+      links.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${active}`);
+      });
+    }
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive:true });
+    window.addEventListener('resize', updateProgress);
+  </script>
+</body>
+</html>
